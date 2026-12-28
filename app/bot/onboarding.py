@@ -82,21 +82,21 @@ async def start_onboarding(update: Update, context: ContextTypes.DEFAULT_TYPE):
     Entry point. Checks access control FIRST — unauthorized users get
     blocked before seeing any onboarding content.
     """
-    # ── ACCESS CONTROL GATE ──────────────────────────────────────────────────
-    from app.bot.access_control import is_allowed, record_allowed_user
-    db = SessionLocal()
-    try:
-        if not is_allowed(update, db):
-            await update.effective_message.reply_text(
-                "🔒 *Access Denied*\n\n"
-                "This is an invite-only bot. Contact the admin to request access.",
-                parse_mode="Markdown"
-            )
-            return ConversationHandler.END
-        record_allowed_user(db, update)
-    finally:
-        db.close()
-    # ── END ACCESS CONTROL ───────────────────────────────────────────────────
+    # # ── ACCESS CONTROL GATE ──────────────────────────────────────────────────
+    # from app.bot.access_control import is_allowed, record_allowed_user
+    # db = SessionLocal()
+    # try:
+    #     if not is_allowed(update, db):
+    #         await update.effective_message.reply_text(
+    #             "🔒 *Access Denied*\n\n"
+    #             "This is an invite-only bot. Contact the admin to request access.",
+    #             parse_mode="Markdown"
+    #         )
+    #         return ConversationHandler.END
+    #     record_allowed_user(db, update)
+    # finally:
+    #     db.close()
+    # # ── END ACCESS CONTROL ───────────────────────────────────────────────────
 
     telegram_id = str(update.effective_user.id)
     first_name = update.effective_user.first_name or "there"

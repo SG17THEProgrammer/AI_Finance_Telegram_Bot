@@ -51,7 +51,7 @@ def _is_rate_limited(telegram_id: str) -> tuple[bool, int]:
 
 WELCOME_MESSAGE = (
     "Hey, I'm Atlas 👋 — your AI finance analyst, right here on Telegram.\n\n"
-    "I can help you research companies, track markets, analyze financial news "
+    "I can help you research companies, track markets, analyze financial news, set alerts "
     "and documents, and answer your finance questions.\n\n"
     "For a personalized experience, you can share your role, sectors you follow, "
     "watchlist or skip all these things and ask me a question directly.\n\n"
@@ -290,22 +290,25 @@ async def _require_owner(update: Update) -> bool:
 
 
 async def _deny_if_not_allowed(update: Update) -> bool:
-    user = update.effective_user
-    if not user:
-        return True
-    db = SessionLocal()
-    try:
-        allowed = is_allowed(update, db)
-        if allowed:
-            record_allowed_user(db, update)
-            return False
-    finally:
-        db.close()
-    await update.effective_message.reply_text(
-        "🔒 Access Denied: This is a invite-only financial bot.\n\n"
-        "You must be explicitly invited by the admin to use it."
-    )
-    return True
+    # Access control temporarily disabled — open to all users
+    return False
+
+    # user = update.effective_user
+    # if not user:
+    #     return True
+    # db = SessionLocal()
+    # try:
+    #     allowed = is_allowed(update, db)
+    #     if allowed:
+    #         record_allowed_user(db, update)
+    #         return False
+    # finally:
+    #     db.close()
+    # await update.effective_message.reply_text(
+    #     "🔒 Access Denied: This is a invite-only financial bot.\n\n"
+    #     "You must be explicitly invited by the admin to use it."
+    # )
+    # return True
 
 
 async def allow_command(update: Update, context: ContextTypes.DEFAULT_TYPE):

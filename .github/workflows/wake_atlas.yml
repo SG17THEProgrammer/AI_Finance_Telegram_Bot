@@ -20,6 +20,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Wake Render (GET until the app answers 200)
+        run: |
+          for i in $(seq 1 10); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 https://ai-finance-telegram-bot-test.onrender.com/ || echo 000)
+            echo "attempt $i -> $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "Server did not come up in time"; exit 1
       - name: Send wake message to Atlas bot
         run: |
           pip install telethon
